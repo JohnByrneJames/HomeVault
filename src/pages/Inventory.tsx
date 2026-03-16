@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useInventory } from '../hooks/useInventory';
 import InventoryForm from '../components/InventoryForm';
 import type { InventoryItem } from '../types';
+import { Link } from 'react-router-dom';
 import { Plus, Search, Edit2, Trash2, PackageOpen } from 'lucide-react';
 
 /**
@@ -30,7 +31,7 @@ export default function Inventory() {
         }
     };
 
-    const handleFormSubmit = (formData: Omit<InventoryItem, 'id' | 'dateAdded'>) => {
+    const handleFormSubmit = (formData: Omit<InventoryItem, 'id' | 'createdAt' | 'updatedAt'>) => {
         if (editingItem) {
             updateItem(editingItem.id, formData);
         } else {
@@ -96,8 +97,14 @@ export default function Inventory() {
                             <tbody className="divide-y divide-gray-100">
                                 {filteredItems.map((item) => (
                                     <tr key={item.id} className="hover:bg-gray-50 transition-colors group">
-                                        <td className="px-6 py-4 font-medium text-gray-900">{item.name}</td>
-                                        <td className="px-6 py-4 text-gray-500">{new Date(item.dateAdded).toLocaleDateString()}</td>
+                                        <td className="px-6 py-4 font-medium text-gray-900">
+                                            <Link to={`/inventory/${item.id}`} className="hover:text-indigo-600 transition-colors flex items-center gap-2">
+                                                {item.name}
+                                            </Link>
+                                        </td>
+                                        <td className="px-6 py-4 text-gray-500">
+                                            {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : 'Unknown Date'}
+                                        </td>
                                         <td className="px-6 py-4 font-medium text-gray-900">${item.price.toFixed(2)}</td>
                                         <td className="px-6 py-4 text-right">
                                             <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">

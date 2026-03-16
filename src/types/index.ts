@@ -8,5 +8,14 @@ export interface InventoryItem {
     id: string;
     name: string;
     price: number;
-    dateAdded: string; // ISO date string
+    notes?: string;
+    serialNumber?: string;
+    purchaseDate?: string;
+    purchaseLocation?: string;
+    warrantyExpiry?: string;
+    condition?: string;
+    imageUrl?: string;
+    estimatedValue?: number;
+    createdAt: string;
+    updatedAt: string;
 }
