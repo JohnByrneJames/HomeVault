@@ -28,8 +28,9 @@ export default function Register() {
             await register(name, email, password);
             // On success, the provider automatically updates isAuthenticated and user state
             navigate('/dashboard');
-        } catch (err: any) {
-            setError(err.message || "Registration failed. Email might already exist.");
+        } catch (err: unknown) {
+            const msg = err instanceof Error ? err.message : "Registration failed. Email might already exist.";
+            setError(msg);
             setIsSubmitting(false);
         }
     };

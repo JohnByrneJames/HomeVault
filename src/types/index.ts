@@ -4,6 +4,16 @@ export interface User {
     email: string;
 }
 
+export interface Category {
+    id: string;
+    name: string;
+}
+
+export interface Room {
+    id: string;
+    name: string;
+}
+
 export interface InventoryItem {
     id: string;
     name: string;
@@ -16,6 +26,10 @@ export interface InventoryItem {
     condition?: string;
     imageUrl?: string;
     estimatedValue?: number;
+    categoryId?: string;
+    roomId?: string;
+    category?: Category;
+    room?: Room;
     createdAt: string;
     updatedAt: string;
 }

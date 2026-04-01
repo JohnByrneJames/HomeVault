@@ -20,8 +20,9 @@ export default function Login() {
                 await login(email, password);
                 navigate('/dashboard');
             }
-        } catch (err: any) {
-            setError(err.message || "Invalid credentials. Please try again.");
+        } catch (err: unknown) {
+            const msg = err instanceof Error ? err.message : "Invalid credentials. Please try again.";
+            setError(msg);
             setIsSubmitting(false);
         }
     };

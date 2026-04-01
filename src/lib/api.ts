@@ -1,7 +1,7 @@
 const API_BASE_URL = 'http://localhost:3000'
 
 interface FetchOptions extends RequestInit {
-    data?: any;
+    data?: Record<string, unknown> | FormData | any[];
 }
 
 export const api = {

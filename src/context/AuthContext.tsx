@@ -56,10 +56,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setUser(normalizedUser);
             localStorage.setItem('homevault_user', JSON.stringify(normalizedUser));
             localStorage.setItem('homevault_token', token);
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('Authentication error:', error);
             // Re-throw so the UI can display the error message
-            throw new Error(error.message || "Failed to log in");
+            throw new Error(error instanceof Error ? error.message : "Failed to log in");
         }
     };
 
@@ -82,9 +82,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             setUser(normalizedUser);
             localStorage.setItem('homevault_user', JSON.stringify(normalizedUser));
             localStorage.setItem('homevault_token', token);
-        } catch (error: any) {
+        } catch (error: unknown) {
             console.error('Registration error:', error);
-            throw new Error(error.message || "Failed to register account");
+            throw new Error(error instanceof Error ? error.message : "Failed to register account");
         }
     };
 

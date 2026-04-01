@@ -15,7 +15,7 @@ export const authMiddleware = async (c: Context, next: Next) => {
         // Attach the user ID to the context so subsequent routes can access it
         c.set('jwtPayload', decodedPayload)
         await next()
-    } catch (error) {
+    } catch (_error) {
         return c.json({ error: 'Unauthorized - Invalid token' }, 401)
     }
 }

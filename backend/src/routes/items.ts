@@ -16,7 +16,8 @@ itemRoutes.get('/', async (c) => {
 
         const items = await prisma.item.findMany({
             where: { userId },
-            orderBy: { createdAt: 'desc' }
+            orderBy: { createdAt: 'desc' },
+            include: { category: true, room: true }
         })
 
         return c.json(items)
@@ -36,14 +37,14 @@ itemRoutes.post('/', async (c) => {
         const {
             name, price, notes, serialNumber, purchaseDate,
             purchaseLocation, warrantyExpiry, condition,
-            imageUrl, estimatedValue
+            imageUrl, estimatedValue, categoryId, roomId
         } = body
 
         if (!name || price === undefined) {
             return c.json({ error: 'Name and price are required' }, 400)
         }
 
-        const safeDate = (d: any) => d ? new Date(d) : undefined;
+        const safeDate = (d: string | Date | null | undefined) => d ? new Date(d) : undefined;
 
         const newItem = await prisma.item.create({
             data: {
@@ -57,8 +58,11 @@ itemRoutes.post('/', async (c) => {
                 condition,
                 imageUrl,
                 estimatedValue: estimatedValue ? parseFloat(estimatedValue.toString()) : undefined,
+                categoryId: categoryId || undefined,
+                roomId: roomId || undefined,
                 userId
-            }
+            },
+            include: { category: true, room: true } // Return populated relationship
         })
 
         return c.json(newItem, 201)
@@ -79,7 +83,7 @@ itemRoutes.put('/:id', async (c) => {
         const {
             name, price, notes, serialNumber, purchaseDate,
             purchaseLocation, warrantyExpiry, condition,
-            imageUrl, estimatedValue
+            imageUrl, estimatedValue, categoryId, roomId
         } = body
 
         // Ensure item belongs to user before updating
@@ -95,7 +99,7 @@ itemRoutes.put('/:id', async (c) => {
             return c.json({ error: 'Unauthorized' }, 403)
         }
 
-        const safeDate = (d: any) => d ? new Date(d) : undefined;
+        const safeDate = (d: string | Date | null | undefined) => d ? new Date(d) : undefined;
 
         const updatedItem = await prisma.item.update({
             where: { id: itemId },
@@ -109,8 +113,11 @@ itemRoutes.put('/:id', async (c) => {
                 warrantyExpiry: warrantyExpiry !== undefined ? safeDate(warrantyExpiry) : undefined,
                 condition: condition !== undefined ? condition : undefined,
                 imageUrl: imageUrl !== undefined ? imageUrl : undefined,
-                estimatedValue: estimatedValue !== undefined ? parseFloat(estimatedValue.toString()) : undefined
-            }
+                estimatedValue: estimatedValue !== undefined ? parseFloat(estimatedValue.toString()) : undefined,
+                categoryId: categoryId !== undefined ? (categoryId || null) : undefined,
+                roomId: roomId !== undefined ? (roomId || null) : undefined
+            },
+            include: { category: true, room: true }
         })
 
         return c.json(updatedItem)
